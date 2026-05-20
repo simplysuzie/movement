@@ -8,12 +8,12 @@
 <title>8-Week Recomp</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap');
-
-:root {
+:root{
   --bg:#080808;--surface:#131313;--surface2:#1a1a1a;--surface3:#242424;
-  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
   --text:#efefef;--muted:#666;--muted2:#999;
   --accent:#c8f564;--accent-dim:rgba(200,245,100,0.1);--accent-dim2:rgba(200,245,100,0.05);
+  --accent-border:rgba(200,245,100,0.5);
   --blue:#60a5fa;--blue-dim:rgba(96,165,250,0.1);
   --amber:#fbbf24;--amber-dim:rgba(251,191,36,0.1);
   --pink:#f472b6;--pink-dim:rgba(244,114,182,0.1);
@@ -21,58 +21,58 @@
   --red:#f87171;
   --r:14px;--rs:9px;
 }
-.light {
-  --bg:#f5f5f0;--surface:#ffffff;--surface2:#f0f0eb;--surface3:#e8e8e3;
-  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.14);
-  --text:#1a1a1a;--muted:#999;--muted2:#777;
-  --accent:#5a9e00;--accent-dim:rgba(90,158,0,0.1);--accent-dim2:rgba(90,158,0,0.05);
-  --blue:#2563eb;--blue-dim:rgba(37,99,235,0.1);
-  --amber:#d97706;--amber-dim:rgba(217,119,6,0.1);
-  --pink:#db2777;--pink-dim:rgba(219,39,119,0.1);
-  --green:#16a34a;--green-dim:rgba(22,163,74,0.1);
+.light{
+  --bg:#f4f4f0;--surface:#ffffff;--surface2:#eeede9;--surface3:#e5e4e0;
+  --border:rgba(0,0,0,0.08);--border2:rgba(0,0,0,0.15);
+  --text:#1a1a1a;--muted:#aaa;--muted2:#777;
+  --accent:#4a8c00;--accent-dim:rgba(74,140,0,0.1);--accent-dim2:rgba(74,140,0,0.06);
+  --accent-border:rgba(74,140,0,0.6);
+  --blue:#1d4ed8;--blue-dim:rgba(29,78,216,0.1);
+  --amber:#b45309;--amber-dim:rgba(180,83,9,0.1);
+  --pink:#be185d;--pink-dim:rgba(190,24,93,0.1);
+  --green:#15803d;--green-dim:rgba(21,128,61,0.1);
   --red:#dc2626;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .2s,color .2s}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden;transition:background .25s,color .25s}
 
-.hdr{position:sticky;top:0;z-index:100;background:var(--bg);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border-bottom:1px solid var(--border)}
+/* HEADER */
+.hdr{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
 .hdr-top{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;gap:8px}
-.hdr-left{flex:1;min-width:0}
 .app-title{font-size:16px;font-weight:600;letter-spacing:-0.3px}
 .app-sub{font-size:11px;color:var(--muted2);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
-.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:16px;transition:all .15s;flex-shrink:0}
-.week-pill{background:var(--accent-dim);color:var(--accent);font-size:13px;font-weight:600;padding:7px 13px;border-radius:20px;cursor:pointer;border:1px solid rgba(128,200,0,0.2);white-space:nowrap}
-.light .week-pill{border-color:rgba(90,158,0,0.25)}
+.icon-btn{width:34px;height:34px;border-radius:50%;border:1px solid var(--border2);background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.week-pill{background:var(--accent-dim);color:var(--accent);font-size:13px;font-weight:600;padding:7px 13px;border-radius:20px;cursor:pointer;border:1px solid var(--accent-border);white-space:nowrap;opacity:0.8}
 
+/* DAY TABS */
 .day-tabs{display:flex;overflow-x:auto;padding:0 16px;border-bottom:1px solid var(--border);-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .day-tabs::-webkit-scrollbar{display:none}
-.day-tab{flex-shrink:0;padding:9px 13px;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;transition:all .15s;display:flex;flex-direction:column;align-items:center;gap:1px}
+.day-tab{flex-shrink:0;padding:9px 13px;font-size:11px;font-weight:500;color:var(--muted);cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:1px;transition:color .15s,border-color .15s}
 .day-tab .td{font-size:9px;text-transform:uppercase;letter-spacing:0.5px}
-.day-tab .tl{font-size:11px}
 .day-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
 .day-tab.rest-tab.active{color:var(--amber);border-bottom-color:var(--amber)}
 
+/* CONTENT */
 .content{padding:14px 16px calc(env(safe-area-inset-bottom,0px) + 84px)}
 
 .day-info{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:12px;gap:10px}
-.day-name{font-size:20px;font-weight:600;letter-spacing:-0.5px;line-height:1.1}
+.day-name{font-size:20px;font-weight:600;letter-spacing:-0.5px}
 .day-focus{font-size:11px;color:var(--muted2);margin-top:3px;line-height:1.4}
 .day-badge{font-size:9px;font-weight:700;padding:5px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.6px;flex-shrink:0;margin-top:2px}
 .badge-lower{background:var(--green-dim);color:var(--green)}
 .badge-upper{background:var(--blue-dim);color:var(--blue)}
 .badge-rest{background:var(--amber-dim);color:var(--amber)}
-.badge-glute{background:var(--pink-dim);color:var(--pink)}
 
 .prog-wrap{height:2px;background:var(--surface2);border-radius:2px;margin-bottom:16px;overflow:hidden}
-.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s ease}
+.prog-fill{height:100%;background:var(--accent);border-radius:2px;transition:width .4s}
 
-.po-notice{background:var(--accent-dim2);border:1px solid rgba(128,200,0,0.15);border-radius:var(--rs);padding:8px 12px;font-size:12px;color:var(--accent);margin-bottom:12px}
+.po-notice{background:var(--accent-dim2);border:1px solid var(--accent-border);border-left-width:3px;border-radius:var(--rs);padding:8px 12px;font-size:12px;color:var(--accent);margin-bottom:12px}
 
 .sec-label{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.7px;margin:16px 0 8px 2px;display:flex;align-items:center;gap:6px}
 .sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
 
-/* CARDIO CARD */
+/* CARDIO */
 .cardio-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:13px 15px;margin-bottom:8px}
 .cardio-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .cardio-title{font-size:13px;font-weight:600}
@@ -81,79 +81,84 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .zone-warm{background:var(--green-dim);color:var(--green)}
 .c-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
 .c-stat{background:var(--surface2);border-radius:var(--rs);padding:9px 6px;text-align:center}
-.c-val{font-size:15px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text)}
-.c-val-inp{font-size:14px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);background:transparent;border:none;border-bottom:1px solid var(--border2);outline:none;text-align:center;width:100%;padding:0 0 1px}
-.c-lbl{font-size:9px;color:var(--muted2);margin-top:2px;text-transform:uppercase;letter-spacing:0.3px}
+.c-lbl{font-size:9px;color:var(--muted2);margin-top:3px;text-transform:uppercase;letter-spacing:0.3px}
+.c-inp{font-size:14px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);background:transparent;border:none;border-bottom:1px solid var(--border2);outline:none;text-align:center;width:100%;padding:0 0 2px}
+.c-inp:focus{border-bottom-color:var(--accent)}
 .c-done-row{display:flex;align-items:center;justify-content:space-between;padding-top:9px;border-top:1px solid var(--border)}
 .c-done-lbl{font-size:12px;color:var(--muted2)}
-.toggle{width:42px;height:25px;border-radius:13px;background:var(--surface3);border:1px solid var(--border2);cursor:pointer;position:relative;transition:all .2s;flex-shrink:0}
+.toggle{width:42px;height:25px;border-radius:13px;background:var(--surface3);border:1px solid var(--border2);cursor:pointer;position:relative;transition:background .2s}
 .toggle.on{background:var(--accent)}
-.toggle::after{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#fff;top:2px;left:2px;transition:transform .2s}
+.toggle::after{content:'';position:absolute;width:19px;height:19px;border-radius:50%;background:#ddd;top:2px;left:2px;transition:transform .2s}
 .toggle.on::after{transform:translateX(17px);background:#0a0a0a}
 .light .toggle.on::after{background:#fff}
 
 /* EXERCISE CARD */
-.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;overflow:hidden;transition:border-color .2s}
-.ex-card.completed{border-color:rgba(128,200,0,0.3)}
-.light .ex-card.completed{border-color:rgba(90,158,0,0.35)}
-.ex-hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 13px 8px;cursor:pointer;gap:8px}
-.ex-left{flex:1;min-width:0}
-.ex-name{font-size:14px;font-weight:600;letter-spacing:-0.1px;color:var(--text)}
-.po-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--accent-dim);color:var(--accent);margin-left:6px;vertical-align:middle}
+.ex-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);margin-bottom:7px;overflow:visible;transition:border-color .25s,box-shadow .25s}
+.ex-card.completed{border:2px solid #22c55e;box-shadow:0 0 0 1px rgba(34,197,94,0.25),0 2px 12px rgba(34,197,94,0.12)}
+.ex-hdr{display:flex;align-items:center;padding:12px 13px 8px;cursor:pointer;gap:8px}
+.ex-hdr-left{flex:1;min-width:0}
+.ex-hdr-right{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ex-name{font-size:14px;font-weight:600;letter-spacing:-0.1px;color:var(--text);line-height:1.3}
+.po-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--accent-dim);color:var(--accent);margin-left:5px;vertical-align:middle}
 .ex-note{font-size:11px;color:var(--muted2);margin-top:2px;line-height:1.35}
 .ex-meta{font-size:10px;color:var(--muted);margin-top:3px}
+.tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;margin-left:5px;vertical-align:middle}
+.tag-warmup{background:var(--blue-dim);color:var(--blue)}
+.tag-circuit{background:var(--pink-dim);color:var(--pink)}
+.tag-superset{background:var(--amber-dim);color:var(--amber)}
+.tag-amrap{background:rgba(248,113,113,0.1);color:var(--red)}
 .chevron{color:var(--muted);transition:transform .2s;flex-shrink:0}
 .ex-card.open .chevron{transform:rotate(180deg)}
+.reorder-btns{display:flex;flex-direction:column;gap:2px;flex-shrink:0}
+.reorder-btn{width:22px;height:18px;border:1px solid var(--border2);border-radius:4px;background:var(--surface2);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted2);font-size:10px;line-height:1;transition:all .15s}
+.reorder-btn:active{background:var(--surface3);color:var(--text)}
+.reorder-btn:disabled{opacity:0.2;cursor:default}
+
 .sets-wrap{display:none;padding:0 10px 10px}
 .ex-card.open .sets-wrap{display:block}
-.sets-hdr{display:grid;grid-template-columns:22px 1fr 1fr 34px 28px;gap:5px;padding:0 2px 5px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.sets-hdr{display:grid;grid-template-columns:22px 1fr 1fr 30px 22px;gap:5px;padding:0 2px 5px;border-bottom:1px solid var(--border);margin-bottom:4px}
 .sets-hdr span{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;text-align:center}
 .sets-hdr span:first-child{text-align:left}
-.set-row{display:grid;grid-template-columns:22px 1fr 1fr 34px 28px;gap:5px;align-items:center;padding:3px 2px;border-radius:6px;transition:background .15s}
+.set-row{display:grid;grid-template-columns:22px 1fr 1fr 30px 22px;gap:5px;align-items:center;padding:3px 2px;border-radius:6px;transition:background .15s}
 .set-row.done-row{background:var(--accent-dim2)}
-.set-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);font-weight:500;text-align:left}
-.set-inp{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:8px 4px;font-size:13px;font-weight:500;color:var(--text);text-align:center;width:100%;font-family:'DM Mono',monospace;outline:none;-webkit-appearance:none;transition:border-color .15s}
-.set-inp:focus{border-color:rgba(128,200,0,0.4)}
+.set-num{font-family:'DM Mono',monospace;font-size:10px;color:var(--muted);font-weight:500}
+.set-inp{background:var(--surface2);border:1px solid var(--border);border-radius:7px;padding:8px 4px;font-size:13px;font-weight:500;color:var(--text);text-align:center;width:100%;font-family:'DM Mono',monospace;outline:none;-webkit-appearance:none}
+.set-inp:focus{border-color:var(--accent-border)}
 .set-inp::placeholder{color:var(--muted);font-size:11px}
 .chk-btn{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--border2);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);transition:all .15s;flex-shrink:0}
-.chk-btn.checked{background:var(--accent);border-color:var(--accent);color:#0a0a0a}
-.del-set-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:14px;line-height:1;transition:all .15s;flex-shrink:0}
+.chk-btn.checked{background:#22c55e;border-color:#22c55e;color:#fff}
+.light .chk-btn.checked{color:#fff}
+.del-set-btn{width:22px;height:22px;border-radius:50%;border:1px solid var(--border);background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:13px;line-height:1;transition:all .15s}
 .del-set-btn:active{background:rgba(248,113,113,0.15);border-color:var(--red);color:var(--red)}
 
 .ex-actions{display:flex;gap:6px;padding:8px 2px 2px;flex-wrap:wrap}
-.ex-act{font-size:11px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s;white-space:nowrap}
-.ex-act.add{color:var(--accent);border-color:rgba(128,200,0,0.25)}
+.ex-act{font-size:11px;font-weight:500;padding:6px 12px;border-radius:20px;border:1px solid var(--border2);background:transparent;color:var(--muted2);cursor:pointer;font-family:'DM Sans',sans-serif}
+.ex-act.add{color:var(--accent);border-color:var(--accent-border)}
 .ex-act.danger{color:var(--red);border-color:rgba(248,113,113,0.2)}
 
-/* CIRCUIT / SUPERSET tags */
-.circuit-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--pink-dim);color:var(--pink);margin-left:6px;vertical-align:middle}
-.superset-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--amber-dim);color:var(--amber);margin-left:6px;vertical-align:middle}
-.warmup-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:var(--blue-dim);color:var(--blue);margin-left:6px;vertical-align:middle}
-.amrap-tag{display:inline-block;font-size:9px;font-weight:700;padding:2px 7px;border-radius:10px;background:rgba(248,113,113,0.12);color:var(--red);margin-left:6px;vertical-align:middle}
-
-/* AB / CORE CARD */
+/* CORE CARD */
 .core-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:13px 15px;margin-bottom:7px}
 .core-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .core-title{font-size:13px;font-weight:600}
-.core-set-hdr{display:grid;grid-template-columns:1fr 70px 60px 34px 28px;gap:5px;padding:0 2px 5px;border-bottom:1px solid var(--border);margin-bottom:4px}
-.core-set-hdr span{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;text-align:center}
-.core-set-hdr span:first-child{text-align:left}
-.core-row{display:grid;grid-template-columns:1fr 70px 60px 34px 28px;gap:5px;align-items:center;padding:3px 2px;border-radius:6px;transition:background .15s}
+.core-hdr{display:grid;grid-template-columns:1fr 68px 58px 30px 22px;gap:5px;padding:0 2px 5px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.core-hdr span{font-size:9px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;text-align:center}
+.core-hdr span:first-child{text-align:left}
+.core-row{display:grid;grid-template-columns:1fr 68px 58px 30px 22px;gap:5px;align-items:center;padding:3px 2px;border-radius:6px;transition:background .15s}
 .core-row.done-row{background:var(--accent-dim2)}
-.core-name{font-size:11px;color:var(--muted2);padding-left:2px}
+.core-name{font-size:11px;color:var(--muted2);padding-left:2px;line-height:1.3}
 
 /* STEPS */
 .steps-card{background:var(--surface);border:1px solid var(--border2);border-radius:var(--r);padding:13px 15px;margin-bottom:7px}
 .steps-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
 .steps-title{font-size:13px;font-weight:600}
-.steps-goal{font-size:9px;font-weight:700;padding:3px 9px;border-radius:10px;background:var(--accent-dim);color:var(--accent)}
+.steps-goal-badge{font-size:9px;font-weight:700;padding:3px 9px;border-radius:10px;background:var(--accent-dim);color:var(--accent)}
 .steps-inp{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--rs);padding:11px 14px;font-size:24px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);text-align:center;outline:none;-webkit-appearance:none;margin-bottom:10px}
-.steps-inp:focus{border-color:rgba(128,200,0,0.3)}
+.steps-inp:focus{border-color:var(--accent-border)}
 .sbar-wrap{height:5px;background:var(--surface2);border-radius:3px;overflow:hidden;margin-bottom:5px}
 .sbar-fill{height:100%;border-radius:3px;transition:width .4s;background:var(--accent)}
 .sbar-fill.over{background:var(--blue)}
-.sbar-pct{font-size:10px;color:var(--muted2);text-align:right}
-.wk-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:10px}
+.sbar-pct{font-size:10px;color:var(--muted2);text-align:right;margin-bottom:10px}
+.wk-steps{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
 .wsd{text-align:center}
 .wsbar-wrap{height:28px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:3px}
 .wsbar{width:14px;border-radius:3px 3px 0 0;background:var(--surface3);min-height:3px;transition:height .3s}
@@ -162,17 +167,16 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .wslbl{font-size:8px;color:var(--muted);text-transform:uppercase}
 
 /* BOTTOM BAR */
-.btm{position:fixed;bottom:0;left:0;right:0;background:var(--bg);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-top:1px solid var(--border);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;align-items:center;gap:10px;z-index:50;transition:background .2s}
+.btm{position:fixed;bottom:0;left:0;right:0;background:var(--bg);border-top:1px solid var(--border);padding:10px 16px calc(env(safe-area-inset-bottom,0px) + 10px);display:flex;align-items:center;gap:10px;z-index:50;transition:background .25s}
 .btm-stats{flex:1;display:flex;gap:14px}
-.btm-stat{text-align:center}
-.btm-val{font-size:16px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);letter-spacing:-0.5px}
-.btm-lbl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-top:1px}
+.btm-stat .bv{font-size:16px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);letter-spacing:-0.5px}
+.btm-stat .bl{font-size:9px;color:var(--muted);text-transform:uppercase;letter-spacing:0.3px;margin-top:1px}
 .add-btn{background:var(--accent);color:#0a0a0a;font-size:13px;font-weight:700;padding:10px 16px;border-radius:11px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;white-space:nowrap;flex-shrink:0}
 
 /* OVERLAYS */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:200;align-items:flex-end}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.72);z-index:200;align-items:flex-end}
 .overlay.open{display:flex}
-.sheet{background:var(--surface);border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);width:100%;border-top:1px solid var(--border2)}
+.sheet{background:var(--surface);border-radius:22px 22px 0 0;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 16px);width:100%;border-top:1px solid var(--border2);max-height:85vh;overflow-y:auto}
 .handle{width:34px;height:4px;background:var(--surface3);border-radius:2px;margin:0 auto 16px}
 .sheet-ttl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.6px;margin-bottom:12px}
 .wk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
@@ -181,33 +185,29 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min
 .add-field{margin-bottom:11px}
 .add-lbl{font-size:10px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.4px;margin-bottom:4px}
 .add-inp{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--rs);padding:10px 12px;font-size:14px;color:var(--text);font-family:'DM Sans',sans-serif;outline:none}
-.add-inp:focus{border-color:rgba(128,200,0,0.35)}
+.add-inp:focus{border-color:var(--accent-border)}
 .add-row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .add-submit{width:100%;background:var(--accent);color:#0a0a0a;font-size:15px;font-weight:700;padding:14px;border-radius:var(--r);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:4px}
 .cancel-btn{width:100%;background:transparent;color:var(--muted);font-size:14px;padding:11px;border-radius:var(--r);border:none;cursor:pointer;font-family:'DM Sans',sans-serif;margin-top:2px}
-
-/* steps overlay */
 .sday-row{display:flex;align-items:center;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--border)}
 .sday-row:last-child{border-bottom:none}
 .sday-name{font-size:13px;font-weight:500}
 .sday-sub{font-size:10px;color:var(--muted2);margin-top:1px}
 .sday-inp{width:100px;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--rs);padding:8px 10px;font-size:14px;font-weight:600;font-family:'DM Mono',monospace;color:var(--text);text-align:center;outline:none}
-
-svg.ichk{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+svg.ichk{width:13px;height:13px;stroke:currentColor;fill:none;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
 svg.ichv{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
-
 <div class="hdr">
   <div class="hdr-top">
-    <div class="hdr-left">
+    <div style="flex:1;min-width:0">
       <div class="app-title">8-Week Recomp ✦</div>
       <div class="app-sub" id="hdrSub">Loading...</div>
     </div>
     <div class="hdr-right">
-      <div class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Toggle theme">🌙</div>
-      <div class="icon-btn" onclick="openStepsOverlay()" title="Steps">👟</div>
+      <div class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙</div>
+      <div class="icon-btn" onclick="openStepsOverlay()">👟</div>
       <div class="week-pill" id="weekPill" onclick="openWeekPicker()">W1</div>
     </div>
   </div>
@@ -218,17 +218,19 @@ svg.ichv{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;str
 
 <div class="btm" id="btmBar">
   <div class="btm-stats">
-    <div class="btm-stat"><div class="btm-val" id="statSets">0/0</div><div class="btm-lbl">sets</div></div>
-    <div class="btm-stat"><div class="btm-val" id="statPct">0%</div><div class="btm-lbl">done</div></div>
-    <div class="btm-stat"><div class="btm-val" id="statSteps">0</div><div class="btm-lbl">steps</div></div>
+    <div class="btm-stat"><div class="bv" id="statSets">0/0</div><div class="bl">sets</div></div>
+    <div class="btm-stat"><div class="bv" id="statPct">0%</div><div class="bl">done</div></div>
+    <div class="btm-stat"><div class="bv" id="statSteps">0</div><div class="bl">steps</div></div>
   </div>
   <button class="add-btn" onclick="openAddEx()">+ Exercise</button>
 </div>
 
+<!-- Week picker -->
 <div class="overlay" id="weekOverlay" onclick="overlayClose('weekOverlay',event)">
   <div class="sheet"><div class="handle"></div><div class="sheet-ttl">Select Week</div><div class="wk-grid" id="weekGrid"></div></div>
 </div>
 
+<!-- Steps overlay -->
 <div class="overlay" id="stepsOverlay" onclick="overlayClose('stepsOverlay',event)">
   <div class="sheet">
     <div class="handle"></div>
@@ -238,6 +240,7 @@ svg.ichv{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;str
   </div>
 </div>
 
+<!-- Add exercise -->
 <div class="overlay" id="addOverlay" onclick="overlayClose('addOverlay',event)">
   <div class="sheet">
     <div class="handle"></div>
@@ -246,10 +249,10 @@ svg.ichv{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;str
     <div class="add-field"><div class="add-lbl">Note (optional)</div><input class="add-inp" id="addNote" placeholder="e.g. Pause 1s at top" type="text"></div>
     <div class="add-row2">
       <div class="add-field"><div class="add-lbl">Sets</div><input class="add-inp" id="addSets" placeholder="3" type="number" min="1" max="10"></div>
-      <div class="add-field"><div class="add-lbl">Reps target</div><input class="add-inp" id="addReps" placeholder="10-12" type="text"></div>
+      <div class="add-field"><div class="add-lbl">Reps</div><input class="add-inp" id="addReps" placeholder="10-12" type="text"></div>
     </div>
     <div class="add-row2">
-      <div class="add-field"><div class="add-lbl">Start weight (kg)</div><input class="add-inp" id="addWeight" placeholder="20" type="number" min="0" step="0.5"></div>
+      <div class="add-field"><div class="add-lbl">Start weight kg</div><input class="add-inp" id="addWeight" placeholder="20" type="number" min="0" step="0.5"></div>
       <div class="add-field"><div class="add-lbl">Weekly +kg</div><input class="add-inp" id="addPO" placeholder="2.5" type="number" min="0" step="0.5"></div>
     </div>
     <button class="add-submit" onclick="submitAdd()">Add to Workout</button>
@@ -258,119 +261,121 @@ svg.ichv{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;str
 </div>
 
 <script>
-// ── PLAN DATA ────────────────────────────────────────────────────────────────
+// ── DEFAULT PLAN ──────────────────────────────────────────────────────────────
 const PLAN_DEFAULT = [
   {
-    id:'MON', label:'Monday', shortDay:'Mon', type:'rest', label2:'Core + Cardio',
-    cardio:{duration:'30-40', grade:'8-10%', speed:'5.0-5.5 km/h', zone:'Zone 2', label:'Incline Walk'},
-    exercises:[],
-    coreCircuit:true
+    id:'MON',label:'Monday',shortDay:'Mon',type:'rest',label2:'Core + Cardio',
+    cardio:{duration:'35',grade:'10-12',speed:'4.2-4.8',zone:'Zone 2',label:'Incline Walk'},
+    exercises:[],coreCircuit:true
   },
   {
-    id:'TUE', label:'Tuesday', shortDay:'Tue', type:'lower', label2:'Glutes Focus',
-    cardio:{duration:'15', grade:'4-6%', speed:'6.0-7.0 km/h', zone:'Zone 2 — speed focus', label:'Incline Walk Warm-Up'},
+    id:'TUE',label:'Tuesday',shortDay:'Tue',type:'lower',label2:'Glutes Focus',
+    cardio:{duration:'15',grade:'6-8',speed:'4.5-4.8',zone:'Zone 2 — speed focus',label:'Incline Walk'},
     exercises:[
-      {name:'Standing Hip Abductions',    note:'Warm-up. Controlled, feel the glute med.', sets:2, repsTarget:'10-12', startWeight:0, po:0, tag:'warmup'},
-      {name:'Smith Machine Hip Thrusts',  note:'Full ROM, pause 1s at top. Drive through heels.',sets:4,repsTarget:'8-12',startWeight:40,po:5,tag:''},
-      {name:'B-Stance RDLs',             note:'Hinge deep, loaded leg does the work.',         sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
-      {name:'Bulgarian Split Squats',    note:'Rear foot elevated. Long stride, controlled drop.',sets:3,repsTarget:'10-12',startWeight:12,po:2,tag:''},
-      {name:'Cable Medius Kickbacks',    note:'Hips square. Squeeze glute med hard at top.',    sets:2,repsTarget:'15-20',startWeight:10,po:1,tag:''},
-    ],
-    coreCircuit:false
+      {name:'Standing Hip Abductions',note:'Warm-up. Controlled, feel glute med.',sets:2,repsTarget:'10-12',startWeight:0,po:0,tag:'warmup'},
+      {name:'Smith Machine Hip Thrusts',note:'Full ROM, pause 1s at top. Drive through heels.',sets:4,repsTarget:'8-12',startWeight:40,po:5,tag:''},
+      {name:'B-Stance RDLs',note:'Hinge deep, loaded leg does the work.',sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
+      {name:'Bulgarian Split Squats',note:'Rear foot elevated. Long stride, controlled drop.',sets:3,repsTarget:'10-12',startWeight:12,po:2,tag:''},
+      {name:'Cable Medius Kickbacks',note:'Hips square. Squeeze glute med hard at top.',sets:2,repsTarget:'15-20',startWeight:10,po:1,tag:''},
+    ],coreCircuit:false
   },
   {
-    id:'WED', label:'Wednesday', shortDay:'Wed', type:'upper', label2:'Back + Shoulders',
-    cardio:{duration:'20-25', grade:'10-12%', speed:'5.0-5.5 km/h', zone:'Zone 2 — incline focus', label:'Incline Walk Warm-Up'},
+    id:'WED',label:'Wednesday',shortDay:'Wed',type:'upper',label2:'Back + Shoulders',
+    cardio:{duration:'22',grade:'10-12',speed:'4.0-4.5',zone:'Zone 2 — incline focus',label:'Incline Walk'},
     exercises:[
-      {name:'DB Shoulder Press',          note:'Controlled press. Full lockout, slow lower.',       sets:3,repsTarget:'10-12',startWeight:10,po:1,tag:''},
-      {name:'DB Lateral Raises',          note:'Lead with elbows, slight forward lean.',            sets:3,repsTarget:'12-15',startWeight:6, po:1,tag:''},
-      {name:'Neutral Grip Pulldown',      note:'Drive elbows to hips. Feel the lat stretch.',       sets:3,repsTarget:'10-12',startWeight:40,po:2.5,tag:''},
-      {name:'Single Arm Cable Row',       note:'Full stretch at front, drive elbow back.',          sets:3,repsTarget:'10-12',startWeight:20,po:2,tag:''},
-      {name:'Face Pulls',                 note:'Pull to forehead, external rotate at end.',         sets:3,repsTarget:'15-20',startWeight:20,po:2.5,tag:''},
-      {name:'Cable Rear Delt Fly',        note:'Arms parallel, wide arc. Rear delt isolation.',    sets:4,repsTarget:'12-15',startWeight:10,po:1,tag:''},
-      {name:'DB / Cable Bicep Curl',      note:'AMRAP — go to failure with good form.',            sets:2,repsTarget:'AMRAP',startWeight:10,po:1,tag:'amrap'},
-    ],
-    coreCircuit:true
+      {name:'DB Shoulder Press',note:'Controlled press. Full lockout, slow lower.',sets:3,repsTarget:'10-12',startWeight:10,po:1,tag:''},
+      {name:'DB Lateral Raises',note:'Lead with elbows, slight forward lean.',sets:3,repsTarget:'12-15',startWeight:6,po:1,tag:''},
+      {name:'Neutral Grip Pulldown',note:'Drive elbows to hips. Feel the lat stretch.',sets:3,repsTarget:'10-12',startWeight:40,po:2.5,tag:''},
+      {name:'Single Arm Cable Row',note:'Full stretch at front, drive elbow back.',sets:3,repsTarget:'10-12',startWeight:20,po:2,tag:''},
+      {name:'Face Pulls',note:'Pull to forehead, external rotate at end.',sets:3,repsTarget:'15-20',startWeight:20,po:2.5,tag:''},
+      {name:'Cable Rear Delt Fly',note:'Arms parallel, wide arc. Rear delt isolation.',sets:4,repsTarget:'12-15',startWeight:10,po:1,tag:''},
+      {name:'DB / Cable Bicep Curl',note:'AMRAP — go to failure with good form.',sets:2,repsTarget:'AMRAP',startWeight:10,po:1,tag:'amrap'},
+    ],coreCircuit:true
   },
   {
-    id:'THU', label:'Thursday', shortDay:'Thu', type:'lower', label2:'Quads + Glutes',
-    cardio:{duration:'10', grade:'2-4%', speed:'6.5-7.5 km/h', zone:'Zone 2 — speed, soft incline', label:'Incline Walk Finisher'},
+    id:'THU',label:'Thursday',shortDay:'Thu',type:'lower',label2:'Quads + Glutes',
+    cardio:{duration:'10',grade:'3-4',speed:'4.5-4.8',zone:'Zone 2 — soft incline',label:'Incline Walk'},
     exercises:[
-      {name:'Backwards Treadmill Walk (incline)',note:'Warm-up knees. 5 mins, controlled.',        sets:1,repsTarget:'5 min',startWeight:0,po:0,tag:'warmup'},
-      {name:'Hamstring Curls / Stiff Leg DL',   note:'Stretch and warm up hamstrings. Light.',     sets:2,repsTarget:'12-15',startWeight:15,po:0,tag:'warmup'},
-      {name:'Heel Elevated Smith Squat',         note:'Elevate heels for quad bias. Full depth.',  sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
-      {name:'BW Heel Elevated Front Lunges',     note:'Superset with leg press. No rest between.', sets:3,repsTarget:'12 each',startWeight:0,po:0,tag:'superset'},
-      {name:'Leg Press (quad focus)',            note:'Superset with lunges. Feet low & close.',   sets:3,repsTarget:'10-12',startWeight:60,po:5,tag:'superset'},
-      {name:'Leg Extensions',                   note:'Squeeze hard at top. Slow 3s eccentric.',   sets:3,repsTarget:'12-15',startWeight:30,po:2.5,tag:''},
-      {name:'DB Curtsey Lunges',                note:'Glute circuit — AMRAP. 2 rounds.',           sets:2,repsTarget:'AMRAP',startWeight:10,po:1,tag:'circuit'},
-      {name:'DB Sumo Squats',                   note:'Glute circuit — AMRAP. 2 rounds.',           sets:2,repsTarget:'AMRAP',startWeight:16,po:2,tag:'circuit'},
-      {name:'Lying Leg Abductions / Clamshells',note:'Glute circuit — AMRAP. 2 rounds.',          sets:2,repsTarget:'AMRAP',startWeight:0,po:0,tag:'circuit'},
-    ],
-    coreCircuit:false
+      {name:'Backwards Treadmill Walk (incline)',note:'Warm-up knees. 5 mins, controlled.',sets:1,repsTarget:'5 min',startWeight:0,po:0,tag:'warmup'},
+      {name:'Hamstring Curls / Stiff Leg DL',note:'Stretch and warm up hamstrings. Light.',sets:2,repsTarget:'12-15',startWeight:15,po:0,tag:'warmup'},
+      {name:'Heel Elevated Smith Squat',note:'Elevate heels for quad bias. Full depth.',sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
+      {name:'BW Heel Elevated Front Lunges',note:'No rest between this and leg press.',sets:3,repsTarget:'12 each',startWeight:0,po:0,tag:''},
+      {name:'Leg Press (quad focus)',note:'Feet low & close for quad focus.',sets:3,repsTarget:'10-12',startWeight:60,po:5,tag:''},
+      {name:'Leg Extensions',note:'Squeeze hard at top. Slow 3s eccentric.',sets:3,repsTarget:'12-15',startWeight:30,po:2.5,tag:''},
+      {name:'DB Curtsey Lunges',note:'Glute circuit — AMRAP. 2 rounds.',sets:2,repsTarget:'AMRAP',startWeight:10,po:1,tag:'circuit'},
+      {name:'DB Sumo Squats',note:'Glute circuit — AMRAP. 2 rounds.',sets:2,repsTarget:'AMRAP',startWeight:16,po:2,tag:'circuit'},
+      {name:'Lying Leg Abductions / Clamshells',note:'Glute circuit — AMRAP. 2 rounds.',sets:2,repsTarget:'AMRAP',startWeight:0,po:0,tag:'circuit'},
+    ],coreCircuit:false
   },
   {
-    id:'FRI', label:'Friday', shortDay:'Fri', type:'rest', label2:'Core + Cardio',
-    cardio:{duration:'30-40', grade:'8-10%', speed:'5.0-5.5 km/h', zone:'Zone 2', label:'Incline Walk'},
-    exercises:[],
-    coreCircuit:true
+    id:'FRI',label:'Friday',shortDay:'Fri',type:'rest',label2:'Core + Cardio',
+    cardio:{duration:'35',grade:'10-12',speed:'4.2-4.8',zone:'Zone 2',label:'Incline Walk'},
+    exercises:[],coreCircuit:true
   },
   {
-    id:'SAT', label:'Saturday', shortDay:'Sat', type:'upper', label2:'Back + Shoulders',
-    cardio:{duration:'20-25', grade:'10-12%', speed:'5.0-5.5 km/h', zone:'Zone 2 — incline focus', label:'Incline Walk Warm-Up'},
+    id:'SAT',label:'Saturday',shortDay:'Sat',type:'upper',label2:'Back + Shoulders',
+    cardio:{duration:'22',grade:'10-12',speed:'4.0-4.5',zone:'Zone 2 — incline focus',label:'Incline Walk'},
     exercises:[
-      {name:'DB Shoulder Press',          note:'Controlled press. Full lockout, slow lower.',       sets:3,repsTarget:'10-12',startWeight:10,po:1,tag:''},
-      {name:'Machine Lateral Raises',     note:'Constant tension. No momentum.',                   sets:3,repsTarget:'12-15',startWeight:20,po:1,tag:''},
-      {name:'Machine Single Arm Pulldown',note:'Drive elbow to hip. Feel the lat.',               sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
-      {name:'Machine Cable Rows',         note:'Drive elbows back hard. Pause at peak.',           sets:3,repsTarget:'10-12',startWeight:40,po:2.5,tag:''},
-      {name:'Face Pulls',                 note:'Pull to forehead, external rotate at end.',         sets:3,repsTarget:'15-20',startWeight:20,po:2.5,tag:''},
-      {name:'Cable Rear Delt Fly',        note:'Arms parallel, wide arc. Rear delt isolation.',    sets:4,repsTarget:'12-15',startWeight:10,po:1,tag:''},
-      {name:'Cable Tricep Pushdown',      note:'AMRAP — lock elbows at sides, full extension.',    sets:2,repsTarget:'AMRAP',startWeight:20,po:2,tag:'amrap'},
-    ],
-    coreCircuit:true
+      {name:'DB Shoulder Press',note:'Controlled press. Full lockout, slow lower.',sets:3,repsTarget:'10-12',startWeight:10,po:1,tag:''},
+      {name:'Machine Lateral Raises',note:'Constant tension. No momentum.',sets:3,repsTarget:'12-15',startWeight:20,po:1,tag:''},
+      {name:'Machine Single Arm Pulldown',note:'Drive elbow to hip. Feel the lat.',sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
+      {name:'Machine Cable Rows',note:'Drive elbows back hard. Pause at peak.',sets:3,repsTarget:'10-12',startWeight:40,po:2.5,tag:''},
+      {name:'Face Pulls',note:'Pull to forehead, external rotate at end.',sets:3,repsTarget:'15-20',startWeight:20,po:2.5,tag:''},
+      {name:'Cable Rear Delt Fly',note:'Arms parallel, wide arc. Rear delt isolation.',sets:4,repsTarget:'12-15',startWeight:10,po:1,tag:''},
+      {name:'Cable Tricep Pushdown',note:'AMRAP — lock elbows at sides, full extension.',sets:2,repsTarget:'AMRAP',startWeight:20,po:2,tag:'amrap'},
+    ],coreCircuit:true
   },
   {
-    id:'SUN', label:'Sunday', shortDay:'Sun', type:'lower', label2:'Glutes + Hamstrings',
-    cardio:{duration:'15-20', grade:'6-8%', speed:'5.5-6.5 km/h', zone:'Zone 2', label:'Incline Walk'},
+    id:'SUN',label:'Sunday',shortDay:'Sun',type:'lower',label2:'Glutes + Hamstrings',
+    cardio:{duration:'18',grade:'7-9',speed:'4.2-4.8',zone:'Zone 2',label:'Incline Walk'},
     exercises:[
-      {name:'Standing Hip Abductions',         note:'Warm-up. Controlled, feel the glute med.',    sets:2,repsTarget:'10-12',startWeight:0,po:0,tag:'warmup'},
+      {name:'Standing Hip Abductions',note:'Warm-up. Controlled, feel glute med.',sets:2,repsTarget:'10-12',startWeight:0,po:0,tag:'warmup'},
       {name:'Smith Machine Hip Thrusts B-Stance / KAS',note:'Full ROM, 1s pause. Upper glute emphasis.',sets:4,repsTarget:'8-12',startWeight:40,po:5,tag:''},
-      {name:'Smith Machine RDLs',              note:'Hinge deep, feel hamstring stretch at bottom.',sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
-      {name:'Cable Step Ups',                  note:'Drive through heel of front foot only.',       sets:3,repsTarget:'10-12',startWeight:15,po:2,tag:''},
+      {name:'Smith Machine RDLs',note:'Hinge deep, feel hamstring stretch at bottom.',sets:3,repsTarget:'10-12',startWeight:30,po:2.5,tag:''},
+      {name:'Cable Step Ups',note:'Drive through heel of front foot only.',sets:3,repsTarget:'10-12',startWeight:15,po:2,tag:''},
       {name:'Cable Back Extensions (Glute Hypers)',note:'Posterior pelvic tilt. Squeeze glutes at top.',sets:4,repsTarget:'12-15',startWeight:20,po:2.5,tag:''},
-    ],
-    coreCircuit:false
+    ],coreCircuit:false
   },
 ];
 
-const CORE_EXERCISES = [
-  {name:'Cable Crunches (kneeling)', repsTarget:'15-20'},
-  {name:'Hanging Leg Raises',        repsTarget:'12-15'},
+const CORE_EX = [
+  {name:'Cable Crunches (kneeling)',repsTarget:'15-20'},
+  {name:'Hanging Leg Raises',repsTarget:'12-15'},
 ];
 
 // ── STATE ─────────────────────────────────────────────────────────────────────
-let S = { day:0, week:1, plan:null, theme:'dark' };
+let S = {day:0, week:1, plan:null, theme:'dark'};
 
-function initPlan(){
-  const saved = ls('rc_plan_v4');
+function ls(k){try{return localStorage.getItem(k);}catch(e){return null;}}
+function lsSet(k,v){try{localStorage.setItem(k,v);}catch(e){}}
+function get(k){return ls(k)||'';}
+function set(k,v){lsSet(k,v);}
+
+function init(){
+  // Restore persisted week/day
+  const sw = parseInt(ls('rc_week'))||1;
+  const sd = parseInt(ls('rc_day'))||0;
+  S.week = Math.min(Math.max(sw,1),8);
+  S.day  = Math.min(Math.max(sd,0),6);
+
+  const saved = ls('rc_plan_v5');
   S.plan = saved ? JSON.parse(saved) : JSON.parse(JSON.stringify(PLAN_DEFAULT));
+
   const th = ls('rc_theme')||'dark';
   S.theme = th;
   if(th==='light') document.body.classList.add('light');
   document.getElementById('themeBtn').textContent = th==='light'?'🌙':'☀️';
 }
-function savePlan(){ lsSet('rc_plan_v4', JSON.stringify(S.plan)); }
-function ls(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
-function lsSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function savePlan(){lsSet('rc_plan_v5', JSON.stringify(S.plan));}
+function saveNav(){lsSet('rc_week', S.week); lsSet('rc_day', S.day);}
 
-// ── KEYS ──────────────────────────────────────────────────────────────────────
+// ── STORAGE KEYS ──────────────────────────────────────────────────────────────
 const K = {
-  set:(w,d,e,s,f)=>`rc_w${w}_${d}_e${e}_s${s}_${f}`,
-  cardio:(w,d,f)=>`rc_w${w}_${d}_cardio_${f}`,
-  core:(w,d,e,s,f)=>`rc_w${w}_${d}_core_${e}_${s}_${f}`,
-  steps:(w,d)=>`rc_steps_w${w}_${d}`,
+  set:(w,d,e,s,f)=>`v5_w${w}_${d}_e${e}_s${s}_${f}`,
+  cardio:(w,d,f)=>`v5_w${w}_${d}_c_${f}`,
+  core:(w,d,e,s,f)=>`v5_w${w}_${d}_core_${e}_${s}_${f}`,
+  steps:(w,d)=>`v5_steps_w${w}_${d}`,
 };
-function get(k){ return ls(k)||''; }
-function set(k,v){ lsSet(k,v); }
 
 // ── THEME ─────────────────────────────────────────────────────────────────────
 function toggleTheme(){
@@ -381,78 +386,85 @@ function toggleTheme(){
 }
 
 // ── STEPS ─────────────────────────────────────────────────────────────────────
-function todaySteps(){ return parseInt(get(K.steps(S.week, S.plan[S.day].id)))||0; }
-function allWeekSteps(w){ return S.plan.map(d=>parseInt(get(K.steps(w,d.id)))||0); }
-function fmtSteps(n){ return n>=1000?(n/1000).toFixed(1)+'k':n; }
-function updateStepsDisplay(){
-  const s = todaySteps();
-  document.getElementById('statSteps').textContent = fmtSteps(s);
-}
+function todaySteps(){return parseInt(get(K.steps(S.week,S.plan[S.day].id)))||0;}
+function allWeekSteps(){return S.plan.map(d=>parseInt(get(K.steps(S.week,d.id)))||0);}
+function fmtSteps(n){return n>=1000?(n/1000).toFixed(1)+'k':String(n);}
+function updateStepsPill(){document.getElementById('statSteps').textContent=fmtSteps(todaySteps());}
 
-// ── STATS ─────────────────────────────────────────────────────────────────────
-function getTot(day){ return day.exercises.reduce((a,e)=>a+e.sets,0); }
+// ── PROGRESS / STATS ──────────────────────────────────────────────────────────
+function getTot(day){return day.exercises.reduce((a,e)=>a+e.sets,0);}
 function getDone(day){
   let c=0;
-  day.exercises.forEach((ex,ei)=>{
-    for(let s=0;s<ex.sets;s++) if(get(K.set(S.week,day.id,ei,s,'done'))==='1') c++;
-  });
+  day.exercises.forEach((ex,ei)=>{for(let s=0;s<ex.sets;s++) if(get(K.set(S.week,day.id,ei,s,'done'))==='1') c++;});
   return c;
 }
 function updateStats(){
   const day=S.plan[S.day];
-  if(day.type==='rest'){ document.getElementById('statSets').textContent='—'; document.getElementById('statPct').textContent='—'; }
-  else {
-    const tot=getTot(day), done=getDone(day), pct=tot>0?Math.round(done/tot*100):0;
+  if(day.type==='rest'){document.getElementById('statSets').textContent='—';document.getElementById('statPct').textContent='—';}
+  else{
+    const tot=getTot(day),done=getDone(day),pct=tot>0?Math.round(done/tot*100):0;
     document.getElementById('statSets').textContent=`${done}/${tot}`;
     document.getElementById('statPct').textContent=`${pct}%`;
     const bar=document.getElementById('dayProg');
     if(bar) bar.style.width=pct+'%';
   }
-  updateStepsDisplay();
+  updateStepsPill();
 }
 
-// ── RENDER PIECES ─────────────────────────────────────────────────────────────
+// ── HTML BUILDERS ─────────────────────────────────────────────────────────────
 function cardioHTML(cfg, w, dayId){
-  const kDone=K.cardio(w,dayId,'done'), kDur=K.cardio(w,dayId,'dur'), kGrade=K.cardio(w,dayId,'grade');
+  const kDone=K.cardio(w,dayId,'done'), kDur=K.cardio(w,dayId,'dur');
+  const kGrade=K.cardio(w,dayId,'grade'), kSpeed=K.cardio(w,dayId,'speed');
   const isDone=get(kDone)==='1';
-  const savedDur=get(kDur)||cfg.duration, savedGrade=get(kGrade)||cfg.grade;
-  const zoneCls = cfg.grade.includes('10')||cfg.grade.includes('12') ? 'zone2' : 'zone-warm';
+  const dur=get(kDur)||cfg.duration;
+  const grade=get(kGrade)||cfg.grade;
+  const speed=get(kSpeed)||cfg.speed;
+  const steep = parseInt(cfg.grade)>=10;
+  const zoneCls = steep?'zone2':'zone-warm';
   return `<div class="cardio-card">
-    <div class="cardio-top"><div class="cardio-title">🏔 ${cfg.label}</div><span class="c-badge ${zoneCls}">${cfg.zone}</span></div>
+    <div class="cardio-top"><div class="cardio-title">🏔 ${cfg.label}</div><span class="c-badge ${zoneCls}">${cfg.zone} · 140 bpm</span></div>
     <div class="c-stats">
-      <div class="c-stat"><input class="c-val-inp" type="text" inputmode="decimal" value="${savedDur}" placeholder="${cfg.duration}" onchange="set('${kDur}',this.value)"><div class="c-lbl">mins</div></div>
-      <div class="c-stat"><input class="c-val-inp" type="text" value="${savedGrade}" placeholder="${cfg.grade}" onchange="set('${kGrade}',this.value)"><div class="c-lbl">grade</div></div>
-      <div class="c-stat"><div class="c-val" style="font-size:12px">${cfg.speed}</div><div class="c-lbl">speed</div></div>
+      <div class="c-stat">
+        <input class="c-inp" type="text" inputmode="decimal" value="${dur}" placeholder="${cfg.duration}" onchange="set('${kDur}',this.value)" style="font-size:18px">
+        <div class="c-lbl">mins</div>
+      </div>
+      <div class="c-stat">
+        <input class="c-inp" type="text" value="${grade}" placeholder="${cfg.grade}" onchange="set('${kGrade}',this.value)" style="font-size:15px">
+        <div class="c-lbl">grade %</div>
+      </div>
+      <div class="c-stat">
+        <input class="c-inp" type="text" value="${speed}" placeholder="${cfg.speed}" onchange="set('${kSpeed}',this.value)" style="font-size:13px">
+        <div class="c-lbl">km/h</div>
+      </div>
     </div>
-    <div class="c-done-row"><span class="c-done-lbl">Completed</span><div class="toggle${isDone?' on':''}" id="cardioTog" onclick="togCardio('${kDone}')"></div></div>
+    <div class="c-done-row"><span class="c-done-lbl">Completed ✓</span><div class="toggle${isDone?' on':''}" id="cardioTog" onclick="togCardio('${kDone}')"></div></div>
   </div>`;
 }
 
-function coreHTML(w, dayId, sets=3){
+function coreHTML(w, dayId){
   let html=`<div class="core-card">
-    <div class="core-top"><div class="core-title">🔥 Core Circuit</div><span class="c-badge" style="background:var(--pink-dim);color:var(--pink)">${sets} rounds each</span></div>
-    <div class="core-set-hdr"><span>Exercise</span><span>Reps</span><span>Weight</span><span>✓</span><span></span></div>`;
-  CORE_EXERCISES.forEach((ex,ei)=>{
-    for(let s=0;s<sets;s++){
+    <div class="core-top"><div class="core-title">🔥 Core Circuit</div><span class="c-badge" style="background:var(--pink-dim);color:var(--pink)">3 rounds each</span></div>
+    <div class="core-hdr"><span>Exercise</span><span>Reps</span><span>Weight</span><span>✓</span><span></span></div>`;
+  CORE_EX.forEach((ex,ei)=>{
+    for(let s=0;s<3;s++){
       const kR=K.core(w,dayId,ei,s,'reps'), kW=K.core(w,dayId,ei,s,'wt'), kD=K.core(w,dayId,ei,s,'done');
       const isDone=get(kD)==='1';
-      html+=`<div class="core-row${isDone?' done-row':''}" id="coreRow_${ei}_${s}">
+      html+=`<div class="core-row${isDone?' done-row':''}" id="cr_${ei}_${s}">
         <div class="core-name">${s===0?ex.name:`<span style="color:var(--muted)">↳ set ${s+1}</span>`}</div>
         <input class="set-inp" type="text" inputmode="decimal" placeholder="${ex.repsTarget}" value="${get(kR)}" onchange="set('${kR}',this.value)" style="font-size:12px;padding:6px 3px">
         <input class="set-inp" type="text" inputmode="decimal" placeholder="kg/bw" value="${get(kW)}" onchange="set('${kW}',this.value)" style="font-size:12px;padding:6px 3px">
-        <button class="chk-btn${isDone?' checked':''}" onclick="togCoreRow('${kD}',this,'coreRow_${ei}_${s}')"><svg class="ichk" viewBox="0 0 24 24"><polyline points="20 6 9 18 4 13"/></svg></button>
+        <button class="chk-btn${isDone?' checked':''}" onclick="togCore('${kD}',this,'cr_${ei}_${s}')"><svg class="ichk" viewBox="0 0 24 24"><polyline points="20 6 9 18 4 13"/></svg></button>
         <div></div>
       </div>`;
     }
   });
-  html+=`</div>`;
-  return html;
+  return html+'</div>';
 }
 
 function stepsHTML(w, dayId){
   const steps=parseInt(get(K.steps(w,dayId)))||0;
   const goal=10000, pct=Math.min(100,Math.round(steps/goal*100));
-  const all=allWeekSteps(w), maxS=Math.max(...all,goal);
+  const all=allWeekSteps(), maxS=Math.max(...all,goal);
   const dlbls=['M','T','W','T','F','S','S'];
   const bars=all.map((s,i)=>{
     const h=Math.max(3,Math.round(s/maxS*26));
@@ -460,36 +472,40 @@ function stepsHTML(w, dayId){
     return `<div class="wsd"><div class="wsbar-wrap"><div class="wsbar ${cls}" style="height:${h}px"></div></div><div class="wslbl">${dlbls[i]}</div></div>`;
   }).join('');
   return `<div class="steps-card">
-    <div class="steps-top"><div class="steps-title">👟 Daily Steps</div><span class="steps-goal">Goal 10k</span></div>
+    <div class="steps-top"><div class="steps-title">👟 Daily Steps</div><span class="steps-goal-badge">Goal 10k</span></div>
     <input class="steps-inp" type="text" inputmode="numeric" placeholder="0" value="${steps||''}" id="stepsInp" oninput="onStepsIn(this.value,'${K.steps(w,dayId)}')">
     <div class="sbar-wrap"><div class="sbar-fill${steps>goal?' over':''}" id="sbar" style="width:${pct}%"></div></div>
     <div class="sbar-pct" id="sbarPct">${pct}% of goal</div>
-    <div class="wk-steps" id="wkStepsBars">${bars}</div>
+    <div class="wk-steps" id="wkBars">${bars}</div>
   </div>`;
 }
 
 function tagHTML(tag){
-  if(!tag) return '';
-  if(tag==='warmup') return '<span class="warmup-tag">Warm-up</span>';
-  if(tag==='circuit') return '<span class="circuit-tag">Circuit</span>';
-  if(tag==='superset') return '<span class="superset-tag">Superset</span>';
-  if(tag==='amrap') return '<span class="amrap-tag">AMRAP</span>';
-  return '';
+  const map={warmup:'tag-warmup Warm-up',circuit:'tag-circuit Circuit',superset:'tag-superset Superset',amrap:'tag-amrap AMRAP'};
+  if(!tag||!map[tag]) return '';
+  const [cls,lbl]=map[tag].split(' ');
+  return `<span class="tag ${cls}">${lbl}</span>`;
 }
 
-function exCardHTML(ex, ei, w, dayId, weekNum){
+function exCardHTML(ex, ei, w, dayId, weekNum, total){
   const sw=ex.startWeight+ex.po*(weekNum-1);
   const isOpen=ex._open;
   const doneSets=Array.from({length:ex.sets},(_,s)=>get(K.set(w,dayId,ei,s,'done'))==='1').filter(Boolean).length;
   const allDone=doneSets===ex.sets&&ex.sets>0;
   let html=`<div class="ex-card${allDone?' completed':''}${isOpen?' open':''}" id="exCard_${ei}">
-    <div class="ex-hdr" onclick="togEx(${ei})">
-      <div class="ex-left">
+    <div class="ex-hdr">
+      <div class="ex-hdr-left" onclick="togEx(${ei})" style="flex:1;min-width:0">
         <div class="ex-name">${ex.name}${tagHTML(ex.tag)}${weekNum>1&&ex.po>0?`<span class="po-tag">+${(ex.po*(weekNum-1)).toFixed(1)}kg</span>`:''}</div>
         <div class="ex-note">${ex.note}</div>
         <div class="ex-meta">${ex.sets} sets · ${ex.repsTarget}${sw>0?' · suggest '+sw+'kg':''}</div>
       </div>
-      <svg class="ichv chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
+      <div class="ex-hdr-right">
+        <div class="reorder-btns">
+          <button class="reorder-btn" onclick="moveEx(${ei},-1)" ${ei===0?'disabled':''} title="Move up">▲</button>
+          <button class="reorder-btn" onclick="moveEx(${ei},1)" ${ei===total-1?'disabled':''} title="Move down">▼</button>
+        </div>
+        <svg class="ichv chevron" viewBox="0 0 24 24" onclick="togEx(${ei})"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
     </div>
     <div class="sets-wrap">
       <div class="sets-hdr"><span>#</span><span>Weight kg</span><span>Reps</span><span>✓</span><span></span></div>`;
@@ -518,7 +534,7 @@ function render(){
   document.getElementById('hdrSub').textContent=`Week ${w} of 8 · ${day.label2}`;
   document.getElementById('weekPill').textContent=`W${w}`;
   buildTabs();
-  updateStepsDisplay();
+  updateStepsPill();
   const btm=document.getElementById('btmBar');
   const mc=document.getElementById('mainContent');
 
@@ -530,17 +546,16 @@ function render(){
         <span class="day-badge badge-rest">Rest</span>
       </div>
       <div class="sec-label">Cardio</div>
-      ${cardioHTML(day.cardio, w, day.id)}
-      <div class="sec-label">Core Circuit — 3 rounds</div>
-      ${coreHTML(w, day.id, 3)}
+      ${cardioHTML(day.cardio,w,day.id)}
+      <div class="sec-label">Core Circuit</div>
+      ${coreHTML(w,day.id)}
       <div class="sec-label">Steps</div>
-      ${stepsHTML(w, day.id)}`;
+      ${stepsHTML(w,day.id)}`;
     updateStats(); return;
   }
 
   btm.style.display='flex';
   const tot=getTot(day), done=getDone(day), pct=tot>0?Math.round(done/tot*100):0;
-  const isPO=w>1;
   const badgeCls=day.type==='lower'?'badge-lower':'badge-upper';
   const badgeLbl=day.type==='lower'?'Lower Body':'Upper Body';
 
@@ -550,18 +565,18 @@ function render(){
       <span class="day-badge ${badgeCls}">${badgeLbl}</span>
     </div>
     <div class="prog-wrap"><div class="prog-fill" id="dayProg" style="width:${pct}%"></div></div>
-    ${isPO?`<div class="po-notice">↑ Week ${w} — progressive overload applied. Hit top of rep range → add weight next week.</div>`:''}
-    <div class="sec-label">Incline Walk Warm-Up</div>
-    ${cardioHTML(day.cardio, w, day.id)}
+    ${w>1?`<div class="po-notice">↑ Week ${w} progressive overload active — hit top of rep range then increase weight next week</div>`:''}
     <div class="sec-label">Workout</div>`;
 
-  day.exercises.forEach((ex,ei)=>{ html+=exCardHTML(ex,ei,w,day.id,w); });
+  day.exercises.forEach((ex,ei)=>{ html+=exCardHTML(ex,ei,w,day.id,w,day.exercises.length); });
 
   if(day.coreCircuit){
-    html+=`<div class="sec-label">Core Circuit</div>${coreHTML(w,day.id,3)}`;
+    html+=`<div class="sec-label">Core Circuit</div>${coreHTML(w,day.id)}`;
   }
 
+  html+=`<div class="sec-label">Incline Walk — after session</div>${cardioHTML(day.cardio,w,day.id)}`;
   html+=`<div class="sec-label">Steps</div>${stepsHTML(w,day.id)}`;
+
   mc.innerHTML=html;
   updateStats();
 }
@@ -573,17 +588,31 @@ function togEx(ei){
   document.getElementById(`exCard_${ei}`)?.classList.toggle('open',!!ex._open);
 }
 
+function moveEx(ei, dir){
+  const exs=S.plan[S.day].exercises;
+  const ni=ei+dir;
+  if(ni<0||ni>=exs.length) return;
+  [exs[ei],exs[ni]]=[exs[ni],exs[ei]];
+  savePlan(); render();
+  // re-open the moved card
+  setTimeout(()=>{
+    const card=document.getElementById(`exCard_${ni}`);
+    if(exs[ni]._open) card?.classList.add('open');
+  },50);
+}
+
 function togDone(key,btn,ei,si){
   const cur=get(key)==='1'; set(key,cur?'0':'1');
   btn.classList.toggle('checked',!cur);
   document.getElementById(`sr_${ei}_${si}`)?.classList.toggle('done-row',!cur);
   const day=S.plan[S.day], ex=day.exercises[ei];
   const doneSets=Array.from({length:ex.sets},(_,s)=>get(K.set(S.week,day.id,ei,s,'done'))==='1').filter(Boolean).length;
-  document.getElementById(`exCard_${ei}`)?.classList.toggle('completed',doneSets===ex.sets&&ex.sets>0);
+  const card=document.getElementById(`exCard_${ei}`);
+  if(card) card.classList.toggle('completed',doneSets===ex.sets&&ex.sets>0);
   updateStats();
 }
 
-function togCoreRow(key,btn,rowId){
+function togCore(key,btn,rowId){
   const cur=get(key)==='1'; set(key,cur?'0':'1');
   btn.classList.toggle('checked',!cur);
   document.getElementById(rowId)?.classList.toggle('done-row',!cur);
@@ -600,19 +629,14 @@ function addSet(ei){
   savePlan(); render();
 }
 
-function delSet(ei, si){
+function delSet(ei,si){
   const day=S.plan[S.day], ex=day.exercises[ei];
-  if(ex.sets<=1){ alert('Need at least 1 set.'); return; }
-  // shift saved data up
+  if(ex.sets<=1){alert('Need at least 1 set.');return;}
   for(let s=si;s<ex.sets-1;s++){
-    ['wt','reps','done'].forEach(f=>{
-      set(K.set(S.week,day.id,ei,s,f), get(K.set(S.week,day.id,ei,s+1,f)));
-    });
+    ['wt','reps','done'].forEach(f=>set(K.set(S.week,day.id,ei,s,f),get(K.set(S.week,day.id,ei,s+1,f))));
   }
-  ['wt','reps','done'].forEach(f=>{ set(K.set(S.week,day.id,ei,ex.sets-1,f),''); });
-  ex.sets--;
-  ex._open=true;
-  savePlan(); render();
+  ['wt','reps','done'].forEach(f=>set(K.set(S.week,day.id,ei,ex.sets-1,f),''));
+  ex.sets--; ex._open=true; savePlan(); render();
 }
 
 function editEx(ei){
@@ -620,7 +644,7 @@ function editEx(ei){
   const n=prompt('Exercise name:',ex.name); if(n!==null) ex.name=n.trim()||ex.name;
   const nt=prompt('Note:',ex.note); if(nt!==null) ex.note=nt.trim()||ex.note;
   const po=prompt('Weekly +kg:',ex.po); if(po!==null&&!isNaN(+po)) ex.po=+po;
-  const sw=prompt('Start weight (kg):',ex.startWeight); if(sw!==null&&!isNaN(+sw)) ex.startWeight=+sw;
+  const sw=prompt('Start weight kg:',ex.startWeight); if(sw!==null&&!isNaN(+sw)) ex.startWeight=+sw;
   ex._open=true; savePlan(); render();
 }
 
@@ -630,22 +654,22 @@ function removeEx(ei){
   savePlan(); render();
 }
 
-function onStepsIn(val, key){
+function onStepsIn(val,key){
   const n=parseInt(val)||0; set(key,n.toString());
   const goal=10000, pct=Math.min(100,Math.round(n/goal*100));
   const bar=document.getElementById('sbar');
   const pctEl=document.getElementById('sbarPct');
-  if(bar){ bar.style.width=pct+'%'; bar.classList.toggle('over',n>goal); }
+  if(bar){bar.style.width=pct+'%';bar.classList.toggle('over',n>goal);}
   if(pctEl) pctEl.textContent=pct+'% of goal';
-  updateStepsDisplay();
-  reDrawWeeklyBars();
+  updateStepsPill();
+  reDrawBars();
 }
 
-function reDrawWeeklyBars(){
-  const all=allWeekSteps(S.week), goal=10000, maxS=Math.max(...all,goal);
+function reDrawBars(){
+  const all=allWeekSteps(), goal=10000, maxS=Math.max(...all,goal);
   const dlbls=['M','T','W','T','F','S','S'];
   const dayId=S.plan[S.day].id;
-  const el=document.getElementById('wkStepsBars'); if(!el) return;
+  const el=document.getElementById('wkBars'); if(!el) return;
   el.innerHTML=all.map((s,i)=>{
     const h=Math.max(3,Math.round(s/maxS*26));
     const cls=s>=goal?'hit':S.plan[i].id===dayId?'today-bar':'';
@@ -659,13 +683,18 @@ function buildTabs(){
   el.innerHTML=S.plan.map((d,i)=>`
     <div class="day-tab${i===S.day?' active':''}${d.type==='rest'?' rest-tab':''}" onclick="switchDay(${i})">
       <span class="td">${d.shortDay}</span>
-      <span class="tl">${d.label2.split(' ').slice(0,2).join(' ')}</span>
+      <span style="font-size:11px">${d.label2.split(' ').slice(0,2).join(' ')}</span>
     </div>`).join('');
   setTimeout(()=>el.querySelector('.active')?.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}),50);
 }
 
-function switchDay(i){ S.day=i; render(); window.scrollTo(0,0); }
-function switchWeek(w){ S.week=w; closeId('weekOverlay'); render(); }
+function switchDay(i){
+  S.day=i; saveNav(); render(); window.scrollTo(0,0);
+}
+
+function switchWeek(w){
+  S.week=w; saveNav(); closeId('weekOverlay'); render();
+}
 
 // ── OVERLAYS ──────────────────────────────────────────────────────────────────
 function openWeekPicker(){
@@ -686,15 +715,13 @@ function openStepsOverlay(){
   document.getElementById('stepsOverlay').classList.add('open');
 }
 
-function saveStepsOv(val, dayId){
-  set(K.steps(S.week, dayId), (parseInt(val)||0).toString());
-  updateStepsDisplay();
+function saveStepsOv(val,dayId){
+  set(K.steps(S.week,dayId),(parseInt(val)||0).toString());
+  updateStepsPill();
 }
 
 function openAddEx(){
-  ['addName','addNote','addSets','addReps','addWeight','addPO'].forEach(id=>{
-    const el=document.getElementById(id); if(el) el.value='';
-  });
+  ['addName','addNote','addSets','addReps','addWeight','addPO'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   document.getElementById('addSets').value='3';
   document.getElementById('addReps').value='10-12';
   document.getElementById('addPO').value='2.5';
@@ -703,17 +730,17 @@ function openAddEx(){
 
 function submitAdd(){
   const name=document.getElementById('addName').value.trim();
-  if(!name){ alert('Enter a name.'); return; }
+  if(!name){alert('Enter a name.');return;}
   const ex={name,note:document.getElementById('addNote').value.trim()||'Focus on form.',sets:parseInt(document.getElementById('addSets').value)||3,repsTarget:document.getElementById('addReps').value.trim()||'10-12',startWeight:parseFloat(document.getElementById('addWeight').value)||0,po:parseFloat(document.getElementById('addPO').value)||2.5,tag:'',_open:true};
   S.plan[S.day].exercises.push(ex);
   savePlan(); closeId('addOverlay'); render();
 }
 
-function overlayClose(id,e){ if(e.target===document.getElementById(id)) closeId(id); }
-function closeId(id){ document.getElementById(id).classList.remove('open'); }
+function overlayClose(id,e){if(e.target===document.getElementById(id))closeId(id);}
+function closeId(id){document.getElementById(id).classList.remove('open');}
 
-// ── INIT ──────────────────────────────────────────────────────────────────────
-initPlan();
+// ── GO ────────────────────────────────────────────────────────────────────────
+init();
 render();
 </script>
 </body>
